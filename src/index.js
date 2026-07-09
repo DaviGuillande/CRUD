@@ -1,7 +1,7 @@
 const express = require("express");
 const app = express();
-const rotas = require("./routes");
-const { connectDB } = require("./db");
+const productController = require('./Controller/product_controller');
+const { connectDB } = require("src/db/db.js");
 
 app.use(express.json())
 connectDB()
@@ -11,7 +11,7 @@ app.use((req, res, next) => {
     next();
 });
 
-app.use("/", rotas)
+app.use("/", routes)
 
 app.listen(3000, () => {
     console.log("Servidor rodando!")
