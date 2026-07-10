@@ -1,0 +1,5 @@
+Regras de negócio:
+
+1. Produto com estoque zerado não pode ser vendido.
+2. O ID dos produtos deve ser gerado automaticamente pelo sistema, sem necessidade de informação pelo usuário.
+3. Cada produto deve ter obrigatoriamente as seguintes propriedades: id, nome, preco, categoria e quantidade.

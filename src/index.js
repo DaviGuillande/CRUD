@@ -1,18 +1,17 @@
-const express = require("express");
-const app = express();
-const productController = require('./Controller/product_controller');
-const { connectDB } = require("src/db/db.js");
+const express = require ('express')
+const app = express()
+const rotas = require('./routes/routes')
+const { connectDB } = require('./db/database')
 
-app.use(express.json())
 connectDB()
 
+app.use(express.json())
 app.use((req, res, next) => {
-    console.log(`${req.method} ${req.url} - ${new Date().toISOString()}`);
+    console.log(` Davi Server: ${req.method} ${req.url} - ${new Date().toISOString()}`);
     next();
 });
-
-app.use("/", routes)
+app.use('/', rotas)
 
 app.listen(3000, () => {
     console.log("Servidor rodando!")
-});
+})
